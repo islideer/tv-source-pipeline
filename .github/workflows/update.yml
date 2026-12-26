@@ -1,0 +1,30 @@
+name: Update dual-format source subscriptions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 19 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-source-subscriptions
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python3 scripts/build_dual.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add libretv.json ouonnki.json report.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: refresh dual-format source subscriptions"
+          git push
