@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-12-26T04:08:27.707673+00:00",
+  "upstream": "https://raw.githubusercontent.com/hafrey1/LunaTV-config/main/jin18.json",
+  "candidates": 27,
+  "healthy": 20,
+  "sources": [
+    {
+      "name": "爱奇艺",
+      "url": "https://iqiyizyapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 5842,
+      "hits": 2,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "豆瓣资源",
+      "url": "https://caiji.dbzy5.com/api.php/provide/vod",
+      "ok": false,
+      "latency_ms": null,
+      "hits": 0,
+      "reason": "RemoteDisconnected: Remote end closed connection without response"
+    },
+    {
+      "name": "茅台资源",
+      "url": "https://caiji.maotaizy.cc/api.php/provide/vod",
+      "ok": false,
+      "latency_ms": 3979,
+      "hits": 0,
+      "reason": "code=1002"
+    },
+    {
+      "name": "卧龙资源",
+      "url": "https://wolongzyw.com/api.php/provide/vod",
+      "ok": false,
+      "latency_ms": null,
+      "hits": 0,
+      "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "name": "iKun资源",
+      "url": "https://ikunzyapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2587,
+      "hits": 3,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "电影天堂",
+      "url": "http://caiji.dyttzyapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2980,
+      "hits": 7,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "猫眼资源",
+      "url": "https://api.maoyanapi.top/api.php/provide/vod",
+      "ok": false,
+      "latency_ms": null,
+      "hits": 0,
+      "reason": "HTTPError: HTTP Error 500: Internal Server Error"
+    },
+    {
+      "name": "量子资源",
+      "url": "https://cj.lzcaiji.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 4203,
+      "hits": 20,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "360 资源",
+      "url": "https://360zyzz.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2740,
+      "hits": 3,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "极速资源",
+      "url": "https://jszyapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2979,
+      "hits": 8,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "魔都资源",
+      "url": "https://www.mdzyapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 3366,
+      "hits": 3,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "非凡资源",
+      "url": "https://api.ffzyapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 3701,
+      "hits": 8,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "暴风资源",
+      "url": "https://bfzyapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 3173,
+      "hits": 20,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "最大资源",
+      "url": "https://api.zuidapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2801,
+      "hits": 20,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "无尽资源",
+      "url": "https://api.wujinapi.me/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2694,
+      "hits": 20,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "新浪资源",
+      "url": "https://api.xinlangapi.com/xinlangapi.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2412,
+      "hits": 8,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "旺旺资源",
+      "url": "https://api.wwzy.tv/api.php/provide/vod",
+      "ok": false,
+      "latency_ms": null,
+      "hits": 0,
+      "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "name": "速播资源",
+      "url": "https://subocaiji.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2304,
+      "hits": 8,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "金鹰点播",
+      "url": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
+      "ok": true,
+      "latency_ms": 1736,
+      "hits": 8,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "飘零资源",
+      "url": "https://p2100.net/api.php/provide/vod",
+      "ok": false,
+      "latency_ms": null,
+      "hits": 0,
+      "reason": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "U酷影视",
+      "url": "https://api.ukuapi88.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 1734,
+      "hits": 3,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "光速资源",
+      "url": "https://api.guangsuapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 1413,
+      "hits": 8,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "红牛资源",
+      "url": "https://www.hongniuzy2.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 1490,
+      "hits": 8,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "魔都动漫",
+      "url": "https://caiji.moduapi.cc/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 1500,
+      "hits": 3,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "如意资源",
+      "url": "https://cj.rycjapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 2869,
+      "hits": 3,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "豪华资源",
+      "url": "https://hhzyapi.com/api.php/provide/vod",
+      "ok": true,
+      "latency_ms": 1300,
+      "hits": 8,
+      "reason": "搜索「庆余年」命中"
+    },
+    {
+      "name": "百度云zy",
+      "url": "https://pz.v88.qzz.io/?url=https://api.apibdzy.com/api.php/provide/vod",
+      "ok": false,
+      "latency_ms": null,
+      "hits": 0,
+      "reason": "HTTPError: HTTP Error 404: Not Found"
+    }
+  ]
+}
