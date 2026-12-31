@@ -1,6 +1,7 @@
 # tv-source-pipeline
 
 自建三格式点播源订阅管线：上游吃 hafrey1/LunaTV-config 的 jin18 精简禁成人档，
+另有手动候选源（脚本 `MANUAL_SOURCES`，2026-12-31 加入虎牙资源），同样测活、测活不过不进产物，
 每天由 GitHub Actions 实测搜索（`ac=videolist&wd=庆余年`，要求 code=1、列表非空、
 带 vod_play_url），只保留健康源，输出三种订阅格式：
 
