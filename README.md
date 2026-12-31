@@ -1,24 +1,26 @@
 # tv-source-pipeline
 
-自建双格式点播源订阅管线：上游吃 hafrey1/LunaTV-config 的 jin18 精简禁成人档，
+自建三格式点播源订阅管线：上游吃 hafrey1/LunaTV-config 的 jin18 精简禁成人档，
 每天由 GitHub Actions 实测搜索（`ac=videolist&wd=庆余年`，要求 code=1、列表非空、
-带 vod_play_url），只保留健康源，输出两种订阅格式：
+带 vod_play_url），只保留健康源，输出三种订阅格式：
 
 | 文件 | 用途 | 内容 |
 | --- | --- | --- |
 | `libretv.json` | LibreTV 订阅（LibreTV-SourceList 格式） | 全部健康源 |
 | `ouonnki.json` | OuonnkiTV / tututv 订阅（数组格式） | 响应最快 15 个 |
+| `tvbox.json` | TVBox 配置（sites 数组，type 1 苹果CMS接口） | 全部健康源 |
 | `report.json` | 每源测活明细 | 延迟 / 命中数 / 失败原因 |
 
 ## 订阅地址
 
 ```
-LibreTV:  https://raw.githubusercontent.com/chengzizai99-prog/tv-source-pipeline/main/libretv.json
-Ouonnki:  https://raw.githubusercontent.com/chengzizai99-prog/tv-source-pipeline/main/ouonnki.json
+LibreTV:  https://raw.githubusercontent.com/islideer/tv-source-pipeline/main/libretv.json
+Ouonnki:  https://raw.githubusercontent.com/islideer/tv-source-pipeline/main/ouonnki.json
+TVBox:    https://raw.githubusercontent.com/islideer/tv-source-pipeline/main/tvbox.json
 ```
 
 LibreTV 建议写进 Vercel 环境变量 `DEFAULT_SUBSCRIPTIONS=["<LibreTV 地址>"]`；
-OuonnkiTV 在设置 → 视频源管理 → 订阅里粘贴地址。健康源少于 8 个时脚本拒绝覆盖旧产物。
+OuonnkiTV 在设置 → 视频源管理 → 订阅里粘贴地址；TVBox 在设置 → 配置地址里粘贴 TVBox 地址（只有点播，无直播/解析）。健康源少于 8 个时脚本拒绝覆盖旧产物。
 
 ## 出处
 
