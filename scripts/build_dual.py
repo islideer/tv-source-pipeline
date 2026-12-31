@@ -34,6 +34,18 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 UPSTREAM = "https://raw.githubusercontent.com/hafrey1/LunaTV-config/main/jin18.json"
+# 手动添加的候选源（上游 jin18 之外，同样走搜索测活，测活不过不进产物）
+MANUAL_SOURCES = (
+    {
+        "key": "huya",
+        "name": "虎牙资源",
+        "url": "https://www.huyaapi.com/api.php/provide/vod",
+        "detail": "",
+        # 2026-12-31 Yellow 批准加入；来源 new-sources-2026-12-31.md 实测
+        # （库 121,321、44 分类、搜索首条准确；播放域名测试出口未验证）
+        "manual_note": "2026-12-31 手动添加，Yellow 批准",
+    },
+)
 KEYWORDS = ("庆余年", "斗罗")
 TIMEOUT = 8.0
 MIN_HEALTHY = 8
@@ -105,7 +117,17 @@ def main() -> int:
             "url": url,
             "detail": (site.get("detail") or "").strip(),
         })
-    print(f"上游 jin18 候选 {len(candidates)} 个，开始实测…")
+    upstream_count = len(candidates)
+    for src in MANUAL_SOURCES:
+        url = src["url"].strip().rstrip("/")
+        parsed = urllib.parse.urlsplit(url)
+        dedupe = f"{parsed.hostname}{parsed.path.rstrip('/')}"
+        if dedupe in seen:
+            continue
+        seen.add(dedupe)
+        candidates.append({**src, "url": url})
+    print(f"上游 jin18 候选 {upstream_count} 个 + 手动 {len(candidates) - upstream_count} 个"
+          f" = {len(candidates)} 个，开始实测…")
 
     with ThreadPoolExecutor(max_workers=12) as pool:
         tested = list(pool.map(test_source, candidates))
@@ -165,6 +187,8 @@ def main() -> int:
         "generatedAt": now.isoformat(),
         "upstream": UPSTREAM,
         "candidates": len(candidates),
+        "upstream_candidates": upstream_count,
+        "manual_candidates": len(candidates) - upstream_count,
         "healthy": len(healthy),
         "sources": [{k: t[k] for k in ("name", "url", "ok", "latency_ms", "hits", "reason")}
                     for t in tested],
