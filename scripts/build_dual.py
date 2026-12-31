@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Dual-format VOD source subscription builder.
+"""Triple-format VOD source subscription builder.
 
 Upstream pool: hafrey1/LunaTV-config jin18.json (non-adult curated tier,
 hourly health-checked upstream). This script re-tests every source with a
@@ -11,6 +11,9 @@ Outputs (repo root):
                 sources: [{name, url}]}            -- all healthy sources
   ouonnki.json  OuonnkiTV array: [{id, name, url, detailUrl, timeout,
                 isEnabled}]                        -- 15 fastest healthy
+  tvbox.json    TVBox config: {sites: [{key, name, type: 1, api,
+                searchable, quickSearch, filterable}]}
+                                                   -- all healthy sources
   report.json   per-source health detail for debugging
 
 Stdlib only. Inspired by smallmain/moontv-aggr-config (MIT) aggregation +
@@ -140,6 +143,24 @@ def main() -> int:
             "timeout": 5000,
             "isEnabled": True,
         })
+    tvbox_sites, used_keys = [], set()
+    for t in healthy:
+        host = urllib.parse.urlsplit(t["detail"] or t["url"]).hostname or t["key"]
+        key = slugify(host)
+        base, n = key, 2
+        while key in used_keys:
+            key, n = f"{base}-{n}", n + 1
+        used_keys.add(key)
+        tvbox_sites.append({
+            "key": key,
+            "name": t["name"],
+            "type": 1,
+            "api": t["url"],
+            "searchable": 1,
+            "quickSearch": 1,
+            "filterable": 1,
+        })
+    tvbox = {"sites": tvbox_sites}
     report = {
         "generatedAt": now.isoformat(),
         "upstream": UPSTREAM,
@@ -150,6 +171,7 @@ def main() -> int:
     }
     for filename, payload in (("libretv.json", libretv),
                               ("ouonnki.json", ouonnki),
+                              ("tvbox.json", tvbox),
                               ("report.json", report)):
         (ROOT / filename).write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
